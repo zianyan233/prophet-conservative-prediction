@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the preprint when using the manuscript, proofs, or verification artifacts."
 title: "Prophet Inequalities with Conservative Predictions of Unknown Quality"
+doi: "10.5281/zenodo.24922336"
 type: software
 authors:
   - family-names: Wang
@@ -21,4 +22,6 @@ preferred-citation:
       given-names: Yuanhongde
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
+  doi: "10.5281/zenodo.24922336"
   license: CC-BY-4.0
+  url: "https://doi.org/10.5281/zenodo.24922336"

@@ -1,7 +1,7 @@
 # Prophet Inequalities with Conservative Predictions of Unknown Quality
 
 **Yuanhongde Wang · 2026** · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)  
-[![Zenodo DOI pending](https://img.shields.io/badge/Zenodo_DOI-pending-lightgrey)](#citation-and-license)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24922336.svg)](https://doi.org/10.5281/zenodo.24922336)
 
 A predictor observes the realized maximum $M$ and sends a value between $\alpha M$ and $M$ before the stopping policy draws its private coins. The policy knows the arrival laws. For the three-quarter welfare threshold, the exact worst-case ratio at each finite horizon $n\ge2$ is $(2+\alpha)/4$. The result includes independent laws with atoms. [Preprint PDF](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Original model of Brüstle, Cohen, and Leonardi](https://arxiv.org/abs/2602.17358v1)
 
@@ -70,6 +70,6 @@ The [verification log](lean/verification.log) records the axioms for all 32 publ
 
 ## Citation and license
 
-The Zenodo DOI is pending. [Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json) · [Bibliography](paper/references.bib) · [Author email draft](docs/author_email_draft.md)
+DOI: [`10.5281/zenodo.24922336`](https://doi.org/10.5281/zenodo.24922336). [Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json) · [Bibliography](paper/references.bib) · [Author email draft](docs/author_email_draft.md)
 
 Code and scripts are licensed under the [MIT License](LICENSE). The manuscript, LaTeX source, bibliography, and PDF in `paper/` are licensed under [CC BY 4.0](paper/LICENSE).
