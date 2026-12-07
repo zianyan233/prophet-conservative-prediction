@@ -1,0 +1,39 @@
+Prophet Inequalities with Conservative Predictions of Unknown Quality
+Verified 2026-12-07
+
+Manuscript
+  pdfTeX 1.40.25 and BibTeX 0.99d (TeX Live 2023/Debian)
+  cd paper && pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  Exit 0. On the verified build with resolved cross-references, the
+  three LaTeX passes and BibTeX emitted 0 errors and 0 warnings.
+  Undefined references/citations: 0. Overfull boxes: 0. Underfull boxes: 0.
+  Output: paper/main.pdf, 16 pages. Equation (2) is the relaxed-consistency bound.
+  The PDF contains the author's ORCID link and the CC BY 4.0 license link.
+
+Lean
+  Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+  Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474
+  PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/ProphetConservative.lean
+  Exit 0. Warnings: 0. Errors: 0. Occurrences of sorry: 0.
+  lean/verification.log records 25 existing and 7 added public theorems.
+  Every #print axioms result is [propext, Classical.choice, Quot.sound].
+  The merged quadratic and pair inequalities include their private square lemma.
+
+Python
+  Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1
+  export OPENBLAS_NUM_THREADS=1
+  probe_output=$(mktemp)
+  (python3 -B scripts/verify.py && python3 -B scripts/probe.py) > "$probe_output" &&
+    diff -u scripts/results.txt "$probe_output"
+  Both Python processes exited 0. Independent replay: diff -u exit 0.
+  scripts/results.txt: 263 lines, 20011 bytes.
+  SHA-256: 2bf33127d84a6f10462b860286c4dcf3aa082882159fabdc22a3ca030ade8f62
+  The standard-library checker verified 37 matching rational primal-dual
+  pairs and the 400-draw witness interval [0.86332077, 0.86332078).
+  The full transcript also includes the earlier numerical experiments.
+
+Metadata
+  CITATION.cff passed validation against the Citation File Format 1.2.0
+  JSON schema. The software and preferred preprint have their respective
+  MIT and CC-BY-4.0 licenses. The Zenodo JSON parsed successfully and its
+  title, creator, ORCID, preprint type, and paper license were checked.

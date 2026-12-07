@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the manuscript, proofs, or verification artifacts."
+title: "Prophet Inequalities with Conservative Predictions of Unknown Quality"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+keywords:
+  - prophet inequalities
+  - optimal stopping
+  - conservative predictions
+  - Lean
+  - rational certificates
+preferred-citation:
+  type: unpublished
+  title: "Prophet Inequalities with Conservative Predictions of Unknown Quality"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  license: CC-BY-4.0

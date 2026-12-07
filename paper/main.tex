@@ -1,0 +1,1135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={Prophet Inequalities with Conservative Predictions of Unknown Quality},
+  pdfauthor={Yuanhongde Wang},
+  pdfsubject={Optimal stopping with conservative predictions of the realized maximum},
+  pdfkeywords={prophet inequalities, conservative predictions, optimal stopping, rational certificates}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\iid}{\mathrm{iid}}
+\newcommand{\PS}{\mathrm{PS}}
+
+\title{Prophet Inequalities with Conservative Predictions\\of Unknown Quality}
+\author{Yuanhongde Wang\thanks{Generative AI assisted with proof development,
+drafting, experiments, and Lean formalization. Section~\ref{sec:experiments}
+describes the scope of the formal proofs and rational checks.
+\textcopyright~2026 Yuanhongde Wang. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}\\
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A conservative prediction lies between $\alpha$ times the realized
+maximum and the maximum itself. For independent nonnegative arrivals,
+we determine the exact worst-case ratio of the three-quarter welfare
+threshold at every finite horizon $n\ge2$. It is $(2+\alpha)/4$,
+including for laws with atoms. At half quality a two-arrival law
+attains $5/8$. Among all policies with $1/2$ robustness the sharp
+simultaneous two-arrival curve is $\min\{1/(2-\alpha),3/4\}$. Exact
+rational certificates establish this target at every quality on
+37 three-arrival laws. Under perfect consistency the sharp Prophet
+Secretary curve is $\alpha+(1-\alpha)/n$, and the uniform-in-horizon
+i.i.d. curve is $\alpha$. The latter is also the pointwise interior
+limit as the required consistency tends to one. With known quality
+the i.i.d. minimax curve has left derivative one at perfect advice,
+and a 400-draw witness puts its half-quality value below $0.86332078$.
+\end{abstract}
+
+\section{Model and prior work}\label{sec:model}
+
+Let $X_1,\ldots,X_n$ be independent nonnegative random variables with
+known laws. The online policy observes them in fixed order and may accept
+at most one. Write $M=\max_i X_i$ and $P=\E M\in(0,\infty)$. If nothing is
+accepted, the reward is zero. Before the arrivals the policy receives a
+scalar $v$ with $\alpha M\le v\le M$, where $\alpha\in[0,1]$. The predictor
+may choose the message after seeing the realized values, before the
+policy draws its independent private randomness. For a policy family
+$\pi$ that can depend on the laws and the horizon, write
+\[
+  f_\pi(\alpha)
+  =\inf \frac{\E[\text{reward of }\pi]}{P},
+\]
+where the infimum ranges over the stated instance class and its
+admissible predictors. Nested message intervals make $f_\pi$ nondecreasing.
+A quality-oblivious policy is given the laws and $v$. A quality-aware policy
+also receives $\alpha$. We impose either $f_\pi(0)\ge 1/2$ (robustness) or
+$f_\pi(1)=1$ (exact consistency) on a single quality-oblivious family, and
+seek a simultaneous guarantee across all qualities.
+
+In Prophet Secretary, the variables arrive in an independent uniform
+permutation and the policy may observe their identities as they arrive.
+The predictor may see the permutation unless it is required to commit
+before that permutation. The i.i.d. model uses identical laws in fixed
+order, for which exchangeability allows the same random-order lower
+bound. We use weak inequality at the advice cutoff throughout.
+Section~\ref{sec:threshold} specifies the separate tie convention at a
+distribution-dependent base threshold.
+
+Br\"ustle, Cohen, and Leonardi (BCL)~\cite{BCL} give the
+sharp known-quality minimax value $1/(2-\alpha)$ and a quality-oblivious
+threshold with bounds $(2+\alpha^3)/4$ and $(2+\alpha)/4$ on its
+worst-case ratio~\cite[Theorem~4.2]{BCL}. They also show that $1/2$ robustness precludes
+consistency above $3/4$ in fixed order. Ezra and Kantor~\cite[Section~6,
+Claim~10]{EK} derive the $1/2$ guarantee for BCL's threshold using a
+quantile bound. Their claim concerns the uninformative endpoint.
+Theorem~\ref{thm:threshold} attains BCL's upper bound at every
+quality, using their base threshold on continuous laws and independent
+calibrated tie marks at atoms.
+
+\section{The simultaneous curve for two arrivals}\label{sec:two}
+
+\begin{theorem}\label{thm:two}
+For two independent arrivals in fixed order, the pointwise optimal
+guarantee among quality-oblivious policy families with robustness at least
+$1/2$ is
+\[
+      G(\alpha)=\min\left\{\frac{1}{2-\alpha},\frac34\right\}.
+\]
+One randomized policy attains the whole curve. The branches meet at
+$\alpha=2/3$.
+\end{theorem}
+
+\begin{proof}
+For $0<\alpha<1$, set $X_1=1$ and let $X_2=1/\alpha$ with
+probability $\alpha$ and zero otherwise. The constant advice $v=1$ is
+feasible, both decisions earn $1$ in expectation, and $P=2-\alpha$.
+At $\alpha=0$ the same construction with a success probability tending
+to zero bounds the ratio by $1/2$. At $\alpha=1$ the known-quality
+upper bound is $1$.
+
+To see the cap of $3/4$, let $X_1=1$ and let
+$X_2=(1+\sqrt{\varepsilon})/\varepsilon$ with probability
+$\varepsilon\in(0,1)$, and zero otherwise. Write $p$ for the acceptance
+probability at the first item with message $1$. On constant advice $1$,
+robustness requires
+\[
+  1+(1-p)\sqrt{\varepsilon}
+      \ \ge\ \frac{2+\sqrt{\varepsilon}-\varepsilon}{2},
+  \qquad p\le \frac{1+\sqrt{\varepsilon}}2.
+\]
+On perfect advice the expected reward is at most
+$1+\sqrt{\varepsilon}+(1-\varepsilon)p$.
+Dividing by $P=2+\sqrt{\varepsilon}-\varepsilon$ and taking
+$\varepsilon\downarrow0$ bounds $f_\pi(1)$ by $3/4$. Monotonicity
+bounds every other quality by the same number.
+
+For attainment, continue if the first draw $x$ is zero or $v>x$. In
+the latter case $M\ge v>x$, so the second draw equals $M$. Otherwise
+put $Y=X_2/x$ and compute from the second law
+\[
+  A=\E(1-Y)_+,\qquad B=\E(Y-1)_+,\qquad s=1-A,\qquad H=1+B.
+\]
+On $0<x$, $xH$ is the conditional prophet welfare given $X_1=x$.
+When $v\le x$, accept the first item with probability
+\[
+ p=
+ \begin{cases}
+  1 & \text{if } B\le A,\\
+  0 & \text{if } B>A\text{ and } A\le 1/3,\\
+  (B+s)/(2B+s) & \text{if } B>A\text{ and } A>1/3 .
+ \end{cases}
+\]
+Accept the last item if still running.
+
+For $\alpha>0$ let $k=(1-\alpha)/\alpha$, and set $k=\infty$
+at zero. The largest conditional regret divided by $x$ is
+\[
+ (1-p)A+pB_\alpha,qquad
+ B_\alpha=\E\big[(Y-1)_+\ind{Y\le 1/\alpha}\big]
+      \le \min\{B,ks\}.
+\]
+At zero take $B_0=B$. Indeed, the advice can be $x$ on
+$Y\le 1/\alpha$ and must exceed $x$ otherwise. If $Y<1$, only
+continuation incurs regret. If $1<Y\le 1/\alpha$, only acceptance
+incurs regret. The bound uses $\Prob(Y>1)\le\E\min\{Y,1\}=s$.
+We must bound this regret by $H$ times
+$\max\{1/4,k/(1+2k)\}$, with the limiting value $1/2$ at infinity.
+
+If $B\le A$, dividing by $H$ gives an upper bound
+$\min\{B,k(1-B)\}/(1+B)$, since $s\le 1-B$.
+For finite $k$, the first branch of the minimum divided by $1+B$
+increases and the second decreases on $0\le B\le1$. Their
+intersection $B=k/(1+k)$ gives $k/(1+2k)$. At infinity use
+$B/(1+B)\le1/2$. If $B>A$ and $A\le1/3$, the inequality
+$4A\le 1+A < H$ follows from $3A\le1$.
+
+In the remaining case $0<s<2/3$ and $B>1-s$.
+Here $s=0$ would imply $Y=0$ almost surely and $B=0$.
+At $k=1/2$, the inequality $(1-p)A+ps/2\le H/4$ reduces to
+\[
+        2B^2+(3s-2)B+s-2s^2\ge0.
+\]
+The left side is $s(2-3s)$ at $B=1-s$, with derivative
+$2-s$ there and increasing derivative thereafter. The bound
+therefore holds for $k\le 1/2$ by monotonicity of the regret
+bound in $k$. At $k_*=B/s>1/2$, direct substitution gives
+$(1-p)A+pB=Hk_* /(1+2k_*)$. On $[1/2,k_*]$ the regret bound is
+affine in $k$, and the allowance $Hk/(1+2k)$ is concave. Above
+$k_*$ the regret bound is constant while the allowance increases.
+Integrating against the first law gives the claimed guarantee at every
+quality.
+\end{proof}
+
+\section{The three-quarter welfare threshold}\label{sec:threshold}
+
+Choose $T>0$ with
+\[
+    \E[M\ind{M>T}]\le 3P/4\le \E[M\ind{M\ge T}].
+\]
+Such a cutoff exists by taking a quantile of the finite measure
+$\E[M\ind{M\in\cdot}]$, which puts zero mass at zero.
+An item above $T$ passes the base and an item below $T$ fails.
+Each item at $T$ passes independently with a common probability
+$\theta$. Choose $\theta\in[0,1]$ so that the event $D$ of a base hit
+satisfies $H:=\E[M\ind{D}]=3P/4$. The affected welfare comes from
+$M=T$ and depends continuously on $\theta$, so the endpoint inequalities
+ensure existence. The policy accepts the first item that passes the base
+and has $X_i\ge v$. Write $q=\Prob(D^c)$. Since $M\le T$ on $D^c$,
+\[
+              H=3\E[M\ind{D^c}]\le 3Tq.
+\]
+In particular $q>0$. The base marks are private. Fixing them and the
+draws, the maximum passes the base whenever $D$ occurs, in the sense
+that some occurrence of its value passes. Increasing $v$ within
+$[0,M]$ can only increase the selected value, since a displaced
+selection lies strictly below the new advice and an eligible maximum
+still exists. Hence $v=\alpha M$ is worst even without access to the marks.
+
+\begin{theorem}[Exact threshold curve]\label{thm:threshold}
+Fix any finite horizon $n\ge2$. On independent nonnegative laws with
+$0<P<\infty$, the calibrated three-quarter welfare threshold has
+worst-case ratio
+\[
+                       f_T(\alpha)=\frac{2+\alpha}{4},
+                       \qquad 0\le\alpha\le1 .
+\]
+For each $0<\alpha<1$ a two-arrival instance attains equality.
+\end{theorem}
+
+At half quality, BCL's bounds~\cite[Theorem~4.2]{BCL} were $17/32$
+and $5/8$. An earlier version of this manuscript raised the lower
+bound to $3/(4\sqrt[3]{2})$ and proved equality with the linear upper
+bound when the eligible values lie on one geometric lattice.
+Appendix~\ref{app:earlier} gives those arguments. To obtain the full
+$5/8$, we use a lattice inequality whose dependence on expected
+welfare is affine. Its slope stays fixed when we round the same law
+to the lattice in different ways.
+
+\begin{lemma}\label{lem:adjacency}
+Let $K>1$. Suppose independent coordinates take values in
+$\{0,1,K,K^2,\ldots\}$, with integrable maximum $Z$ and
+$q=\Prob(Z=0)>0$. Let $A$ be the event that $Z>0$ and a coordinate
+equals $Z/K$. Write
+\[
+ W=q^{-1}-1,\qquad d=\E Z/q,\qquad s=1+2/K,\qquad
+ \lambda=W/(W+s).
+\]
+Then
+\begin{equation}\label{eq:affine}
+              \frac{\E[Z\ind{A}]}q\le 1+\lambda(d-3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider a finite lattice first. For a coordinate with distribution
+function $F$, put an independent Bernoulli trial at each positive level
+$z$ of its support, with success probability $\Prob(X=z)/F(z)$.
+The product of the failure probabilities $F(z^-)/F(z)$ above each
+cutoff telescopes to $F$ at that cutoff. Realize the original
+coordinate as the largest success in its block, taking zero for an
+empty block. Independent blocks reproduce the joint law. Expansion
+preserves $Z$ and $q$, and every observed positive value remains present.
+
+Group all trials by the parity of their exponents. The two group maxima
+are independent. Whenever $A$ occurs, one group attains $Z$ and the
+other attains $Z/K$, the largest possible level of the other parity
+below $Z$. It suffices to bound the welfare on this enlarged event of
+adjacent positive group maxima.
+
+Let $u,v$ be the odds of a positive maximum in the two groups.
+Independence gives $W=u+v+uv$. Conditional on being positive, sample
+their levels $x,y$ independently, assigning any level of the
+corresponding parity to a group of zero odds. In units of $q$, the
+probabilities of only the first group, only the second, and both groups
+being present are $u,v,uv$. For fixed sampled levels put
+\[
+ d_{xy}=ux+vy+uv\max(x,y),\qquad
+ c_{xy}=uv\max(x,y)\ind{x,y\text{ adjacent}} .
+\]
+Averaging gives $d$ and the enlarged event's welfare divided by $q$.
+We show $\lambda d_{xy}-c_{xy}\ge 3\lambda-1$ for each pair.
+
+For nonadjacent levels $c_{xy}=0$ and $d_{xy}\ge W$, while
+\[
+ (W+s)[\lambda W-(3\lambda-1)]=(W-1)^2+s-1\ge0.
+\]
+For adjacent levels write the lower value as $h\ge1$ and the higher
+as $Kh$. If the lower group's odds are $b$, the higher group's odds
+are $(W-b)/(1+b)$. Substitution gives $\lambda d_{xy}-c_{xy}=hC$
+with
+\[
+ C=\lambda[b+K(W-b)]-\frac{K(W-b)b}{1+b}.
+\]
+Put $B=(W+s)(1+b)$ and
+$Q(x,z)=(W+K+2)x^2-(2K+1)xz+Kz^2$. Using $Ks=K+2$ gives
+\[
+ BC=Q(b,W),\qquad B[C-(3\lambda-1)]=Q(b-1,W-s).
+\]
+Both right-hand sides are nonnegative, since
+\[
+ 4(W+K+2)Q(x,z)
+  =[2(W+K+2)x-(2K+1)z]^2+(4KW+4K-1)z^2 .
+\]
+Thus $C\ge0$ and $hC\ge C\ge3\lambda-1$. Averaging proves
+\eqref{eq:affine}. For unbounded lattice supports, cap each value at
+$K^J$. This preserves $q$. On each path of finite maximum, both the
+maximum and adjacency indicator eventually agree with the originals.
+Dominated convergence gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+For $0<\alpha<1$, put $K=1/\alpha$ and measure values in units of
+$t=H/(3q)\le T$. Set every base-ineligible coordinate to zero. The
+resulting coordinates are independent because the original draws and
+the tie marks are independent across items. Write $m$ for their
+normalized maximum and $y$ for the normalized reward under
+$v=\alpha M$. On a miss both vanish. On a hit, all positive values
+are at least one and $y\le m\le Ky$. In particular $\E m=H/t=3q$.
+
+Let $U$ be uniform on $(0,1)$, independently of the draws and marks.
+Set $g_U(0)=0$. For $K^j\le x<K^{j+1}$, write
+$x=K^j[1+(K-1)r]$. Round $x$ to $K^{j+1}$ when $U<r$ and
+to $K^j$ otherwise, using the same $U$ for every coordinate. For
+each fixed $U$ the map is nondecreasing and $g_U(Kx)=Kg_U(x)$.
+For fixed $x$ we have $\E_U g_U(x)=x$ and $g_U(x)\le Kx$.
+
+On a hit $g_U(y)\le g_U(m)\le K g_U(y)$. If the two levels differ,
+they are adjacent, each is observed, and their difference is
+$(1-\alpha)g_U(m)$. Here $y$ is the original selection, rounded
+only for evaluating its loss. Conditional on $U$, the rounded
+coordinates are independent and retain miss probability $q$.
+Applying Lemma~\ref{lem:adjacency} therefore gives
+\[
+ \frac{\E[g_U(m)-g_U(y)\mid U]}{(1-\alpha)q}
+ \le 1+\lambda\left(\frac{\E[g_U(m)\mid U]}q-3\right).
+\]
+The slope depends only on $q,K$. Averaging over $U$ and using
+$\E m=3q$ bounds $\E(m-y)$ by $(1-\alpha)q$. Returning to the
+original units, the loss on base hits is at most
+$(1-\alpha)tq=(1-\alpha)H/3$. With $H=3P/4$ this gives the lower bound.
+
+For attainment take $X_1=1$ and $X_2=K$ with probability
+$p=1/(1+K)$, zero otherwise. Since $pK=1-p$, the prophet earns
+$P=2(1-p)$. Calibration at $T=1$ requires
+$pK+(1-p)\theta=3P/4$, hence $\theta=1/2$. On the high path the
+first draw equals the advice $\alpha M$ and its mark decides between
+$1$ and $K$. On the low path only a passed first draw earns a reward.
+The ratio is
+\[
+      \frac{(1-p)/2+p(1+K)/2}{2(1-p)}=\frac{2+\alpha}{4}.
+\]
+At half quality the high value is $2$ with probability $1/3$.
+Appending deterministic zeros preserves the calibration and reward
+at every larger horizon.
+
+At $\alpha=0$, write $Z_i$ for the original, unscaled value on a base
+pass and zero otherwise. The first pass contributes at least $T$.
+The probability of reaching item $i$ is at least $q$ and independent
+of $Z_i$, so the expected excess contribution is at least
+$q\sum_i\E(Z_i-T)_+\ge q\E(M-T)_+$. Since
+$\E(M-T)_+=H-T(1-q)$ and $T\ge H/(3q)$, the ratio is at least
+\[
+   \frac{3q}{4}+\frac{(1-q)^2}{4q}
+     =\frac12+\frac{(2q-1)^2}{4q}.
+\]
+The two-arrival upper bound at zero in Theorem~\ref{thm:two}
+extends by padding with zeros. At $\alpha=1$ the policy earns the
+maximum on every base hit, giving $H/P=3/4$ on every instance.
+\end{proof}
+
+The exact curve has left derivative $1/4$ at perfect advice.
+For two arrivals the gain from using the policy of
+Theorem~\ref{thm:two} in place of the threshold is
+$\alpha^2/[4(2-\alpha)]$ up to $\alpha=2/3$, and $(1-\alpha)/4$
+thereafter. At half quality this separates the threshold value $5/8$
+from the two-arrival optimum $2/3$.
+
+\section{Exact consistency with random arrivals}\label{sec:random}
+
+\begin{theorem}\label{thm:random}
+Among exactly consistent quality-oblivious families, the optimal
+simultaneous Prophet Secretary curve at every fixed $n\ge1$ is
+\[
+       f^{C=1}_{\PS,n}(\alpha)=\alpha+\frac{1-\alpha}{n}.
+\]
+The upper bound holds even when the predictor commits before the
+permutation is drawn. For i.i.d. draws the optimal simultaneous curve
+uniform over horizons is $f^{C=1}_{\iid}(\alpha)=\alpha$. At fixed $n$,
+the optimal i.i.d. robustness under exact consistency is $1/n$.
+\end{theorem}
+
+\begin{proof}
+The first positive item of value at least $v$ returns $M$ at perfect
+advice whenever $M>0$. On all-zero paths every policy earns zero.
+As in Section~\ref{sec:threshold}, raising advice can only increase
+its pathwise reward. Conditional on a realized multiset with $M>0$
+under advice $\alpha M$, the first of the $m$ eligible items is
+uniform among them. Their mean is at least
+$\alpha M+(1-\alpha)M/m\ge[\alpha+(1-\alpha)/n]M$.
+This argument applies even when the predictor sees the permutation,
+and also applies by exchangeability to i.i.d. fixed-order draws.
+
+For the matching Prophet Secretary upper bound take $0<\alpha<1$.
+Give $n-1$ candidates support $\{0,\alpha\}$ and one support
+$\{0,1\}$, each independently positive with probability $1-e$ for
+$0<e<1$. Send $v=\alpha$ whenever some draw is positive and zero
+otherwise. The message is chosen without the order. Under this
+message, each feasible history of zeros followed by $\alpha$ can
+occur with strictly positive probability under perfect advice:
+keep that prefix and make all remaining values zero. Exact
+consistency forces rejection of its preceding zeros and acceptance
+of that $\alpha$ almost surely. This follows from nonnegative
+regret on all paths, and applies conditional on the observed
+identities and with private randomization. If the first positive
+is $1$, the reward is at most $1$. Conditional on a positive
+existing, the identity of the first positive is uniform, by symmetry
+of the permutation and the success indicators. Thus the ratio is
+at most
+\[
+  \frac{[\alpha+(1-\alpha)/n](1-e^n)}
+       {1-e+\alpha e(1-e^{n-1})}
+       \ \longrightarrow\ \alpha+(1-\alpha)/n
+       \quad\text{as } e\downarrow0 .
+\]
+The bound at zero follows by nesting and $\alpha\downarrow0$.
+At one the prophet ratio is $1$ by exact consistency.
+
+For the i.i.d. upper bounds take support $\{0,l,1\}$,
+with respective probabilities $q,r,p>0$ and $l\in(0,1)$.
+At any quality $\alpha\le l$ use the same constant-positive
+message $l$, and send zero on the all-zero path. Once again the
+policy is forced to reject initial zeros and to accept a first
+positive equal to $l$, because a zero continuation has strictly
+positive probability. On paths with first positive $1$, the
+payoff is bounded by $1$. The expected first-positive value,
+conditional on there being a positive, is $(p+lr)/(1-q)$.
+The prophet receives $1$ if some high value occurs, $l$ if
+some middle and no high value occur, and zero otherwise.
+Consequently the best exactly consistent ratio on this law is
+\begin{equation*}\tag{F}\label{eq:iid_forced}
+  \frac{(p+lr)(1-q^n)/(1-q)}
+       {1-(1-p)^n+l((1-p)^n-q^n)} .
+\end{equation*}
+Indeed, the first positive item is accepted for every $v\le l$.
+If a feasible message exceeds $l$, the rule accepts a high draw.
+It therefore earns at least the first-positive value on each path
+and attains \eqref{eq:iid_forced} against its worst admissible advice
+on the ternary law.
+
+For $l=\alpha\in(0,1)$ let $q=1/(2n)$ and
+$p=1/\lceil\sqrt{n+1}\rceil$ for $n\ge2$. Here $p\to0$ and
+$np\to\infty$, so \eqref{eq:iid_forced} tends to $\alpha$.
+At zero, for fixed $n$, take $l\downarrow0$ keeping $q,p$
+fixed, then $p\downarrow0$ keeping $q$ fixed, and finally
+$q\downarrow0$. The respective limits of \eqref{eq:iid_forced}
+are
+\[
+ \frac{p(1-q^n)}{(1-q)(1-(1-p)^n)},\qquad
+ \frac{1-q^n}{n(1-q)},\qquad \frac1n .
+\]
+The random-order lower bound shows equality there. Taking the
+infimum over horizons gives zero at quality zero and completes
+the uniform curve, since both classes give value $1$ at quality one.
+\end{proof}
+
+\begin{corollary}\label{cor:fixed_consistency}
+Exact consistency precludes a positive uniform-in-horizon i.i.d.
+robustness guarantee, in particular $0.745$ robustness. In
+adversarial fixed order with at least two arrivals the sharp
+simultaneous curve under exact consistency is $\alpha$.
+\end{corollary}
+
+\begin{proof}
+The i.i.d. claim is Theorem~\ref{thm:random} at zero. In fixed
+order, the first qualifying item has value at least $\alpha M$.
+For $0<\alpha<1$, put deterministic $\alpha$ first and a
+Bernoulli $1$ with success probability $1-e$ second. With message
+$\alpha$, a zero second draw makes the advice perfect and forces
+immediate acceptance. Send $\alpha$ on both paths, giving ratio
+$\alpha/(1-e+e\alpha)\to\alpha$ as $e\downarrow0$. Further zero
+arrivals preserve the argument. Nesting gives the bound at zero,
+and consistency gives equality at one.
+\end{proof}
+
+\subsection{Relaxing exact consistency}
+
+For $c\in[0,1]$ let $F_c(\alpha)$ be the supremum of $f_\pi(\alpha)$
+over quality-oblivious i.i.d. families with $f_\pi(1)\ge c$, where both
+guarantees are uniform over finite horizons. The ternary law used for
+exact consistency also quantifies the cost of a small perfect-advice loss.
+
+\begin{theorem}\label{thm:relaxed}
+Give $0,l,1$ probabilities $q,r,p>0$ summing to one, with $0<l<1$,
+and take $n$ independent draws. Write $P$ for the prophet welfare and
+$F=(p+lr)(1-q^n)/(1-q)$ for the first-positive reward. For
+$0\le\alpha\le l$,
+\begin{equation}\label{eq:relaxed}
+ F_c(\alpha)\le\frac{F}{P}
+     +(1-c)\frac{1-l}{l}\frac{1-(1-p)^{n-1}}{q^{n-1}} .
+\end{equation}
+In particular $\lim_{c\uparrow1}F_c(\alpha)=\alpha$ for each
+$0<\alpha<1$.
+\end{theorem}
+
+\begin{proof}
+Fix a family meeting the consistency requirement. With message $l$ let
+$u_i$ be the probability over private coins of failing to take the
+middle item along a prefix of $i-1$ zeros followed by $l$. This
+includes stopping at an earlier zero. Under perfect advice the same
+prefix followed by zeros receives message $l$ and incurs expected
+loss $lu_i$. Such paths are disjoint. The perfect-advice loss budget gives
+\[
+       l\sum_{i=1}^n q^{i-1}r q^{n-i}u_i\le(1-c)P.
+\]
+At quality $\alpha\le l$ send $l$ on every positive-maximum path
+and zero otherwise. To gain over the first positive, the policy must
+miss a first positive equal to $l$ and a later $1$ must occur. The
+gain is then at most $1-l$. Its expectation is bounded by
+\[
+ (1-l)\sum_{i=1}^n q^{i-1}r u_i[1-(1-p)^{n-i}].
+\]
+Here the continuation is independent of the private coins on the
+given positive prefix. Since $n-i\le n-1$, the ratio of the weights
+in this sum to the corresponding perfect-advice loss weights is at
+most $(1-l)[1-(1-p)^{n-1}]/(lq^{n-1})$. Dividing by $P$ and taking
+the supremum proves \eqref{eq:relaxed}.
+
+For the limit, take $l=\alpha$, $q=1/2$, $p=1/m$ and $n=m^2$ for
+integers $m\ge3$. For each fixed $m$, let $c\uparrow1$ in
+\eqref{eq:relaxed}. As $m\to\infty$ a high draw occurs with
+probability tending to one, while the first positive has expected
+value tending to $\alpha$. Thus $F/P\to\alpha$. Taking the first
+positive draw at least the advice is exactly consistent and always
+earns at least $\alpha M$, giving the reverse bound.
+\end{proof}
+
+\section{Known quality for i.i.d. laws}\label{sec:known_iid}
+
+Write $\Gamma(\alpha)$ for the known-quality minimax ratio
+over i.i.d. laws and all horizons, and $\gamma_{\iid}$ for the
+classical i.i.d. prophet constant. It equals $1/\beta\simeq0.745$,
+where $\beta>1$ solves
+\[
+        \int_0^1 \frac{dy}{y(1-\log y)+\beta-1}=1
+\]
+by the sharp i.i.d. prophet inequality~\cite{Kertz,CFHOV}.
+
+\begin{theorem}\label{thm:known_iid}
+For $0<\alpha<1$,
+\[
+  \max\left\{\gamma_{\iid},\frac{1}{2-\alpha}\right\}
+      \le \Gamma(\alpha)
+      \le \frac{1+1/\sqrt{2-\alpha}}2 .
+\]
+The upper bound is the exact minimax ratio within two-draw i.i.d.
+laws on $\{0,l,1\}$ with $\alpha\le l<1$.
+Moreover, $\Gamma(0)=\gamma_{\iid}$,
+$\Gamma(1)=1$, and $\Gamma$ is right-continuous at zero.
+\end{theorem}
+
+\begin{proof}
+Ignoring advice gives $\gamma_{\iid}$. The known-quality fixed-order
+result of BCL gives $1/(2-\alpha)$.
+For the upper bound use two draws on $\{0,l,1\}$ and send
+$l$ on every nonzero path and zero otherwise. These messages are
+valid for $\alpha\le l$. The payoff under any policy agrees with
+that of using the message $l$ on every path, since the all-zero path
+earns zero. A policy defined for the constant message is an ordinary
+stopping rule and the ordinary optimum ignores the advice, so this
+adversary gives the exact known-quality game value on the law.
+
+Normalize the middle value to $1$ and set $h=1/l$. Use probabilities
+$q,r,p$ for $0,1,h$. Regret occurs only when the first item is
+middle, where the better of accepting it and continuing incurs
+regret $\min\{q,(h-1)p\}$. The expected maximum is
+$H=1-q^2+(h-1)(2p-p^2)$. Fix $0<r<1$ and let $p$ vary so
+$q=1-r-p$. The function $H$ is increasing and concave in $p$,
+with $H(0)>0$. Consequently $p/H$ increases since
+$H-pH'\ge H(0)>0$, and $q/H$ decreases. The greatest relative
+regret is at $q=(h-1)p$. With $t=1-r$ and $d=1-l$, this means
+$q=dt$ and $p=lt$, and the resulting reward ratio is
+\[
+                     \frac{1+dt}{1+d(2t-t^2)}.
+\]
+Its derivative has the sign of $dt^2+2t-1$. The unique minimum
+is at $t=(1+\sqrt{1+d})^{-1}$, and equals
+$(1+1/\sqrt{2-l})/2$. This value increases with $l$, so the
+minimum is attained at $l=\alpha$. If any probability vanishes
+the ordinary optimum attains the prophet, except on the excluded
+all-zero law.
+
+At zero an adversary may always send zero, and at one following the
+advice attains the prophet. For right continuity, fix $\epsilon>0$
+and choose a finite horizon and a classical i.i.d. law with ratio
+below $\gamma_{\iid}+\epsilon$. Cap and round to finite support
+using a coupling of a draw $X$ with its approximation $X'$. The
+expected maximum changes by at most $n\E|X-X'|$. The same bound
+holds for the ordinary optimal reward, by iterating the recursion
+$V_j=\E\max\{X,V_{j-1}\}$ from $V_0=0$ and the Lipschitz
+inequality for the maximum. Thus the finite-support approximation
+can have classical ratio below $\gamma_{\iid}+2\epsilon$.
+If $m$ and $h$ are its smallest and largest positive values, a
+common message $m$ on every nonzero path is feasible for
+$0\le\alpha\le m/h$. The constant-message argument makes the
+game value on this law equal to the classical one throughout that
+interval. Take the upper limit at zero and let $\epsilon\downarrow0$.
+\end{proof}
+
+\subsection{A finite witness and the left derivative at one}
+
+\begin{theorem}\label{thm:iid_endpoint}
+The known-quality i.i.d. value satisfies
+\[
+       \Gamma(1/2)<0.86332078,\qquad
+       \lim_{\alpha\uparrow1}\frac{1-\Gamma(\alpha)}{1-\alpha}=1.
+\]
+\end{theorem}
+
+\begin{proof}
+For $0<\alpha<1$ give $0,\alpha,1$ probabilities $q,r,p>0$
+summing to one. Sending $\alpha$ on every positive-maximum path and
+zero on the all-zero path gives the same expected reward as sending
+$\alpha$ everywhere. Against that message every policy is an ordinary
+stopping rule, and ignoring advice achieves the ordinary optimum
+against any predictor. Thus the exact game value on this law is
+$V_n/P_n$, where
+\[
+ V_0=0,\qquad V_{j+1}=p+r\max\{\alpha,V_j\}+qV_j,\qquad
+ P_n=\alpha(1-q^n)+(1-\alpha)[1-(1-p)^n].
+\]
+At $\alpha=1/2$, take $n=400$ and
+$(q,r,p)=(149/150,13/2400,1/800)$. Iteration in rational arithmetic
+gives
+\[
+       86332077\ \le\ 10^8 V_{400}/P_{400}\ <\ 86332078 .
+\]
+This improves the two-draw bound $(1+\sqrt{2/3})/2$.
+The exact recurrence and both integer comparisons are reproduced
+in \path{scripts/verify.py}.
+
+Fix $n,q,p$ first. When $\alpha>1-q^{n-1}$, the expected reward
+with at most $n-1$ draws remaining is at most the probability of a
+positive draw, hence strictly below $\alpha$. The ordinary optimum
+therefore takes the first positive. Let
+\[
+      B=1-q^n,\qquad A=1-(1-p)^n,\qquad C=pB/(1-q).
+\]
+Here $A$ is the probability of any high draw and $C$ the probability
+that the first positive is high. The optimum earns
+$\alpha B+(1-\alpha)C$ and the prophet earns $\alpha B+(1-\alpha)A$.
+Since $\Gamma(\alpha)\le V_n/P_n$, this gives
+\[
+ \liminf_{\alpha\uparrow1}\frac{1-\Gamma(\alpha)}{1-\alpha}
+ \ \ge\ \lim_{\alpha\uparrow1}\frac{A-C}{\alpha B+(1-\alpha)A}
+ \ =\ \frac{A-C}{B}.
+\]
+Now choose $n=m^2$, $q=1/2$ and $p=1/m$ for integers $m\ge3$.
+Then $A,B\to1$ and $C\to0$, so the lower limit is at least one.
+For the other direction $\Gamma(\alpha)\ge1/(2-\alpha)$ gives
+$(1-\Gamma(\alpha))/(1-\alpha)\le1/(2-\alpha)\to1$.
+\end{proof}
+
+\section{Finite games and reproducibility}\label{sec:experiments}
+
+\subsection{One finite program for the continuum of qualities}
+
+Fix a finite product law and let $S$ consist of the possible path
+maxima. Round every message up to the least $v\in S$ above or equal
+to it. On a path with maximum $m$ the rounded message remains in
+$[\alpha m,m]$, since $m\in S$. A policy on $S$ extends this way
+to every scalar message simultaneously. Conversely every admissible
+message in $S$ was available to the original predictor. Thus the
+reduction preserves the game value.
+
+For $m>0$, a retained message $v\le m$ is valid exactly when
+$\alpha\le v/m$. Take the set of critical qualities
+\[
+ \mathcal A=\{0,1\}\ \cup\ \{v/m:v,m\in S,\ m>0,\ v\le m\}.
+\]
+Between successive points $a<b$ of $\mathcal A$, the valid messages
+on $(a,b]$ coincide with those at $b$, including on zero-maximum
+paths. Since $G$ is nondecreasing, the strongest requirement on this
+interval is at $b$. The separate budget at zero enforces robustness
+against all retained messages there.
+
+For message $v$ and proper nonempty prefix $h$, let $z_{v,h}$ be
+the probability mass of private coins that stop there along that
+history. On every path $x$ with $v\le m=\max_i x_i$, require
+$\sum_{i<n}z_{v,x_{1:i}}\le1$. Every feasible vector can be
+implemented at a reached prefix by dividing its mass by the
+remaining mass. A zero residual makes that prefix unreachable.
+Accept the last item on the residual mass, which weakly improves
+any rule because rewards are nonnegative. With all variables
+nonnegative, maximize $t$ subject to the prefix constraints and
+\[
+ \begin{aligned}
+ L_{v,x}&\ge m-x_n-\sum_{i<n}(x_i-x_n)z_{v,x_{1:i}}
+                &&(v\le m),\\
+ B_{a,x}&\ge L_{v,x} &&(am\le v\le m),\\
+ \sum_x\Prob(x)B_{a,x}+tG(a)P&\le P &&(a\in\mathcal A).
+ \end{aligned}
+\]
+The first line gives the loss against a fixed message in expectation
+over private coins. The second takes the worst message separately
+on each path. The last averages these losses over paths. Consequently
+$t^*\ge1$ is equivalent to a single policy on the specified law
+achieving the entire two-arrival curve, including $1/2$ robustness.
+To test a pointwise optimum at $a_*>0$ under robustness alone, keep
+qualities $0,a_*$, set the first loss budget to $P/2$, and maximize
+$g$ with $\sum_x\Prob(x)B_{a_*,x}+gP\le P$.
+
+\subsection{Exact three-arrival certificates}
+
+Take a deterministic first draw equal to one, followed by independent
+draws at $y,h$ with respective success probabilities $p,e$, and zero
+on failure. Each row in Table~\ref{tab:continuum} uses all nine
+choices $p\in\{1/4,1/2,3/4\}$ and $e\in\{1/h,1/3,1/8\}$.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$y$ & $h$ & Smallest optimal multiplier $t^*$\\
+\midrule
+$3/2$ & $9/4$ & $336/325$\\
+$4/3$ & $2$   & $1638/1591$\\
+$2$   & $20$  & $20956/20125$\\
+$5/4$ & $3/2$ & $68/65$\\
+\bottomrule
+\end{tabular}
+\caption{All-quality guarantees for 36 three-arrival Bernoulli instances.}
+\label{tab:continuum}
+\end{table}
+
+The final instance has three ternary marginals. Their
+(value, probability) pairs, in arrival order, are
+\[
+ \begin{aligned}
+ X_1&:\ (0,1/5),\ (1,3/5),\ (4/3,1/5),\\
+ X_2&:\ (0,1/2),\ (3/2,1/3),\ (2,1/6),\\
+ X_3&:\ (0,3/4),\ (9/4,1/5),\ (8,1/20).
+ \end{aligned}
+\]
+Its optimal multiplier is $8704/7257$. For each of the 37 programs,
+the saved rational primal and dual vectors are nonnegative, satisfy
+every row and column inequality, and have equal objectives. These
+equalities certify optimality. The smallest multiplier is $1638/1591>1$,
+so a single policy per instance attains $G$ throughout $[0,1]$.
+Whether this holds on every three-arrival law remains open.
+
+\subsection{Experiments at selected qualities}
+
+For 144 seeded Bernoulli games at $n=2,3,4,5$, the certified scale
+was at least one at all six qualities
+$\{0,1/4,1/2,2/3,3/4,1\}$. Table~\ref{tab:lp} reports the
+matching rational primal and dual certificates and the smallest
+certified lower scale in each group. Each remaining instance has a
+rational bracket of width at most $10^{-5}$. The lower endpoint is
+obtained by rescaling the candidate stop masses to feasibility and
+evaluating the worst advice exactly. The upper endpoint charges
+any dual residual against the corresponding variable's upper bound.
+These bounds are one for stop masses, the path maximum for minimal
+regret variables, and $1/\max_{\alpha}G(\alpha)$ for the scale.
+The full-tree LP also certifies the two-arrival known-quality
+witnesses at each of the four tested interior qualities.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+Horizon & Games & Exact primal--dual matches & Minimum lower scale \\
+\midrule
+2 & 36 & 36 & $1$ \\
+3 & 36 & 36 & $378/361$ \\
+4 & 36 & 29 & $1302/1207$ \\
+5 & 36 & 15 & $1.09255$ \\
+\bottomrule
+\end{tabular}
+\caption{Finite policy LPs. The last entry is rounded.}\label{tab:lp}
+\end{table}
+
+\paragraph{Horizon sweeps.}
+For every $n=2,\ldots,100$ and
+$\alpha\in\{1/4,1/2,2/3,3/4\}$, take the i.i.d. law of
+\eqref{eq:iid_forced} with $l=\alpha$, $q=1/(2n)$, and
+$p=1/\lceil\sqrt{n+1}\rceil$. The common-message argument reduces
+the known-quality game to the ordinary Bellman LP. In units where
+the high value is one, it minimizes $V_n$ with $V_0=0$ and
+\[
+   V_j\ge p+r\alpha+qV_{j-1},\qquad
+   V_j\ge p+(1-p)V_{j-1}\quad (1\le j\le n).
+\]
+Taking the larger right-hand side at each step certifies the optimum
+in rational arithmetic. The 396 Bellman values agree with the solver
+within its comparison tolerance, and the full-tree LP independently
+checks the reduction on a ternary law at horizons $2,3,4$.
+The sweep also records the middle-value stopping
+boundary, the exact-consistency values \eqref{eq:iid_forced}, and the
+finite-$e$ Prophet Secretary witness at $\alpha=1/2$ and $e=1/100$.
+
+A separate sweep uses $n$ heterogeneous independent Bernoulli draws
+at each of the same horizons. The lowest positive level is $15/16$
+with success probability $15/16$. The remaining levels are
+$x_i=1+i/8$ for $0\le i<n-1$. Set
+$w=3(15/16)^2/\sum_i x_i$, and give $x_i$ success probability
+$w/[1+(i+1)w]$. These reverse hazards make
+$\Prob(M=x_i)/q=w$ for the base-miss probability $q$, so the
+base $1$ retains $3/4$ of the expected maximum. The program
+computes 396 worst-advice threshold ratios by integrating over
+the gaps between the levels where a first eligible draw can
+block the peak. It checks the linear guarantee in
+Theorem~\ref{thm:threshold} by rational comparison
+and verifies the compressed computation by exhaustive paths
+through $n=6$. For example, at $n=100$ and $\alpha=1/2$, the
+rounded ratios are $0.54570276$ for the exactly consistent i.i.d.
+policy on the ternary law and $0.72917966$ for the threshold on
+the heterogeneous law.
+
+\paragraph{Threshold search.}
+For sorted Bernoulli levels $x_j$ with base $1$, write
+$w_j=\Prob(M=x_j)/q$. In the limit where the below-base welfare
+per miss tends to $1$, the budget is $\sum_j x_jw_j=3$.
+Given the peak $x_j$, let $s$ be the first index satisfying
+$x_s\ge\alpha x_j$. The conditional probability of a blocker
+in $[x_s,x_i]$, for $s\le i<j$, is
+\[
+       1-\frac{1+\sum_{k<s}w_k}{1+\sum_{k\le i}w_k}.
+\]
+Indeed, if $p_k$ is the success probability at $x_k$, then
+$w_k=p_k/\prod_{h\le k}(1-p_h)$ and
+$1+\sum_{k\le i}w_k=1/\prod_{k\le i}(1-p_k)$. Conditioning on
+the peak leaves the lower Bernoulli draws independent.
+Integration over the gaps gives the threshold loss.
+At each of six qualities the best of eight SLSQP starts on the 25 levels
+$x_i=\alpha^{-i/6}$ had two active levels, $1$ and $1/\alpha$,
+with welfare shares $1/3$ and $2/3$. These are local search
+observations. The two-arrival witness in Theorem~\ref{thm:threshold}
+attains the ratio exactly with a calibrated tie at the lower level.
+
+\paragraph{Verification artifacts.}
+The standard-library checker \path{scripts/verify.py} rebuilds the
+37 all-quality programs from the laws in \path{scripts/finite_game.py}
+and checks the vectors in \path{scripts/lp_certificates.json} with
+exact fractions. It also checks the calibrated witnesses, several
+off-lattice examples, the 400-draw recurrence, and the relaxed
+consistency inequality on a ternary example.
+The six-quality games and horizon sweeps use \path{scripts/probe.py}
+and \path{scripts/stopping_lp.py}. The combined transcript in
+\path{scripts/results.txt} records rational brackets, rounded displays,
+and hashes of the unrounded sweep outputs. The README gives the
+reproduction commands and package versions.
+
+The Lean file \path{lean/ProphetConservative.lean} formalizes the
+two-arrival minimax theorem on independent finite supports, the earlier
+threshold inequalities, and random-arrival recurrences and witness
+limits. For Lemma~\ref{lem:adjacency} it checks the quadratic identities,
+the square certificate, and both pair inequalities after denominators
+are cleared. The block coupling, common random rounding, integration
+over general laws, and the i.i.d. endpoint and consistency arguments
+are proved in the text. The rational LP certificates apply to the
+specified finite instances.
+
+\section{Open questions}
+
+For each fixed $n\ge3$, the optimal simultaneous fixed-order curve
+under $1/2$ robustness remains open on unrestricted independent laws.
+Theorem~\ref{thm:threshold} gives $(2+\alpha)/4$ at every horizon,
+while the two-arrival upper bound $G(\alpha)$ extends by appending
+zeros. At $\alpha=1/2$ the interval is $[5/8,2/3]$. All 37
+three-arrival certificates admit the upper target on their own laws.
+
+For known-quality i.i.d. stopping, the interior values of $\Gamma$
+remain open, including whether the curve is constant on an interval
+at zero. The slope at one and the upper bound at half quality give
+two restrictions on its shape. The full i.i.d. and Prophet Secretary
+tradeoffs for consistency below one also remain open.
+
+\appendix
+\section{Earlier threshold bounds and atomless sharpness}\label{app:earlier}
+
+We record the earlier estimates for comparison. The two-color argument
+also gives the lattice result directly, and the final construction
+shows sharpness on atomless two-arrival laws.
+
+\begin{proposition}\label{prop:earlier}
+For $0<\alpha<1$, let $b=b(\alpha)$ be the positive root of
+\[
+  3b^2+(6-8\alpha)b-\alpha=0,qquad
+  b(\alpha)=\frac{8\alpha-6+\sqrt{(6-8\alpha)^2+12\alpha}}6.
+\]
+The threshold family above has worst-case ratio over all horizons bounded by
+\begin{equation}\label{eq:threshold_bounds}
+  \max\left\{\frac{2+b(\alpha)}4,\frac34\alpha^{1/3}\right\}
+       \le f_T(\alpha)\le\frac{2+\alpha}4 .
+\end{equation}
+The lower bound strictly improves on BCL's $(2+\alpha^3)/4$
+throughout the interior. At $\alpha=1/2$ the two lower bounds
+are $(10+\sqrt{10})/24$ and $3/(4\sqrt[3]{2})$, with the latter
+stronger than $17/32$ and below the upper bound $5/8$.
+The exact endpoints and derivative follow from Theorem~\ref{thm:threshold}.
+\end{proposition}
+
+\subsection{The quadratic-root bound}
+
+Rescale the base to $T=1$ and fix $0<b<\alpha$. Put $K=1/b$.
+First consider the event $M\le K$. If it has positive probability,
+condition on it. The coordinatewise conditioning preserves independence
+of the values and their independent marks. Write $H_0$ and $q_0$ for
+the conditional base-hit welfare and base-miss probability. All base
+misses survive conditioning, so $q_0>0$ and
+$D_0:=H_0/q_0\le H/q\le3$. With $H_0=0$ the desired bound is vacuous.
+It suffices to lower bound the ordinary base reward under this law.
+
+Replace base-ineligible values by zero, and let $F(u)$ be the CDF of
+the resulting maximum. For $1\le u<K$ the ordinary base can lose
+the layer at $u$ only if there is both an eligible value in $[1,u]$
+and a value above $u$. Denote the two coordinate probabilities by
+$l_i$ and $h_i$, respectively. Independence gives
+\[
+  \prod_i(1-l_i)\ge
+      \frac{\prod_i(1-l_i-h_i)}{\prod_i(1-h_i)}
+      =\frac{q_0}{F(u)} .
+\]
+Inclusion-exclusion bounds the probability of both events by
+$(1-F(u))(1-q_0/F(u))$. Integrating over $u$ bounds expected loss
+by the layer-cake formula. The integrand $1+q_0-F-q_0/F$ is concave
+as a function of $F$. Define
+\[
+ d=\frac{1}{K-1}\int_1^K(1-F(u))\,du,qquad
+ l=1-\frac{q_0}{1-d}.
+\]
+Since $q_0\le F(u)\le1$, we have $0\le l<1$ and $0\le d<1$.
+Jensen's inequality bounds the loss by $(K-1)ld$.
+Also $q_0=(1-l)(1-d)$ and $H_0=1-q_0+(K-1)d$.
+For $r=l/(1-l)$ these identities give $D_0=r+Kd/q_0$.
+The loss divided by $q_0$ is thus at most
+\[
+   (1-b)\frac{r(D_0-r)}{1+r}
+      \le (1-b)(\sqrt{1+D_0}-1)^2 .
+\]
+To verify the inequality, the derivative of the rational function in $r$
+has numerator $D_0-2r-r^2$, and its maximum on $[0,D_0]$ is at
+$r=\sqrt{1+D_0}-1$. As
+$(\sqrt{1+D_0}-1)^2/D_0=(\sqrt{1+D_0}-1)/(\sqrt{1+D_0}+1)\le1/3$,
+the base loses at most $(1-b)H_0/3$. The augmented rule therefore
+captures at least $(2+b)/3$ of the base-hit welfare on $M\le K$.
+
+On $M>K$, selecting strictly below $M$ requires a competitor of
+value at least $\alpha/b>1$. Choose the earliest maximizing index
+and condition on its index and value. The other coordinates are
+independently truncated from above, strictly for indices preceding
+the chosen one. Conditional on a truncation of positive probability,
+the tail of a coordinate can only decrease. To apply this for
+general laws, integrate over the law of the chosen coordinate, with
+the product of truncation probabilities as the weight. Thus the
+conditional probability of any competitor at least $\alpha/b$
+is bounded by the unconditional $\Prob(M\ge\alpha/b)$. The same
+bound applies after weighting by $M\ind{M>K}$. For $z>1$,
+\[
+ z\Prob(M\ge z)\le H\le 3q\le 3(1-\Prob(M\ge z)).
+\]
+When there is a competitor the selected value is still at least
+$\alpha M$. The captured welfare fraction on $M>K$ is consequently
+at least $1-(1-\alpha)3b/(\alpha+3b)$.
+
+Equating the two captured fractions yields the quadratic in
+Proposition~\ref{prop:earlier}. It has one positive root, and evaluation at
+$b=0$ and $b=\alpha$ gives opposite signs for $0<\alpha<1$. This
+choice is therefore valid and multiplication by $H/P=3/4$ gives
+$(2+b)/4$. To compare with BCL's lower bound, the quadratic evaluated
+at $\alpha^3$ equals $-\alpha N(\alpha)$, where
+\[
+               N(\alpha)=1-6\alpha^2+8\alpha^3-3\alpha^5 .
+\]
+Here $N(1)=0$ and
+$N'(\alpha)=-3\alpha(5\alpha^3-8\alpha+4)<0$ in the interior.
+Indeed the minimum of the cubic on $[0,1]$ is
+$4-(16/3)\sqrt{8/15}>0$. Thus $b(\alpha)>\alpha^3$.
+
+\subsection{The cube-root bound and lattice sharpness}
+
+\begin{lemma}\label{lem:colors}
+Color the base-eligible values in two colors. For finite supports the
+coloring may be any fixed function of the value. For general laws
+suppose it is constant on intervals, with a locally finite set of
+boundary points hit with probability zero. If $W$ is the expected
+maximum on paths with both colors present, then
+\begin{equation}\label{eq:colors}
+              W\le(\sqrt{Tq+H}-\sqrt{Tq})^2\le H/3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set the base-ineligible values to zero. For each finite-support
+marginal $Z$, replace it by the maximum of independent Bernoulli
+copies at its distinct positive levels $z$, with probabilities
+$\Prob(Z=z)/\Prob(Z\le z)$. Multiplying failure probabilities
+over levels above any given cutoff telescopes to the original CDF.
+Couple each original coordinate to this block maximum. The
+replacement preserves $H$ and $q$ and can only add colors.
+
+Let $U$ and $V$ be the maxima of the two color classes in the expanded
+instance, with absent maxima zero. They are independent. Write
+$W'$ for the expanded welfare on paths with both colors,
+$u=\E U\,\Prob(V=0)$, and $w=\E V\,\Prob(U=0)$.
+Then $W\le W'$, $H-W'=u+w$, and
+$T\max\{U,V\}\le UV$ when both colors occur. Independence yields
+\[
+       TqW'\le uw\le (H-W')^2/4 .
+\]
+Taking a square root and completing the square gives
+$\sqrt{W'}\le\sqrt{Tq+H}-\sqrt{Tq}$. For $H$ fixed the resulting
+bound decreases with $Tq$, so the budget $H\le3Tq$ gives the second inequality.
+
+For general laws, round eligible values down on successively finer
+finite grids starting at $T$, with caps tending to infinity, and
+leave ineligible values at zero. The hit event is unchanged.
+Almost surely every rounded value eventually has its original
+color because the limit avoids the boundaries. The maximum welfare
+on the hit and both-colors events is bounded by $M$, so dominated
+convergence proves \eqref{eq:colors}.
+\end{proof}
+
+For $0<\alpha<1$, partition the logarithmic coordinate $\log(x/T)$
+into stripes of width $\log(1/\alpha)$, with alternating colors and a
+uniform common shift over one stripe width. For almost every shift the
+boundary hypothesis holds by Fubini's theorem. The shift is used only
+in the proof. On $D$ let $Y$ be the selected value under $v=\alpha M$ and put
+\[
+                 d=\frac{\log(M/Y)}{\log(1/\alpha)}\in[0,1].
+\]
+Both $Y$ and an eligible occurrence of $M$ are colored. They have
+different colors with probability $d$ over the shift, since they
+cross at most one stripe boundary and the measure of such shifts
+equals their distance. Averaging \eqref{eq:colors} implies
+$\E[Md\ind{D}]/H\le1/3$. Under the probability measure with density
+$M\ind{D}/H$, Jensen's inequality for the decreasing convex function
+$d\mapsto\alpha^d$ gives
+\[
+           \frac{\E[Y\ind{D}]}{H}\ge\alpha^{1/3}.
+\]
+This proves the second lower bound in \eqref{eq:threshold_bounds}.
+At $\alpha=1/2$, the quadratic-root bound is below $7/12$
+since $\sqrt{10}<4$, while $7/12<3/(4\sqrt[3]{2})<5/8$
+by cubing the corresponding positive quantities.
+
+\begin{corollary}\label{cor:lattice}
+For each $0<\alpha<1$, the exact worst-case ratio of this threshold on
+laws whose base-eligible values lie in a single lattice
+$\{c\alpha^{-j}:j\in\mathbb Z\}$, for some $c>0$, is $(2+\alpha)/4$.
+The upper bound also holds with two arrivals and atomless laws.
+\end{corollary}
+
+\begin{proof}
+On a base hit, $\alpha M\le Y\le M$. If $Y<M$ on the lattice,
+$Y=\alpha M$ and the exponents have opposite parity. Color by
+parity, which meets Lemma~\ref{lem:colors} by extending it to an
+interval coloring with boundaries strictly between lattice levels.
+The expected loss is at most $(1-\alpha)H/3$, giving the lower bound.
+
+For sharpness take $T=1$, a deterministic $1-e$ with $0<e<2/3$,
+and two independent Bernoulli draws at levels $1$ and $1/\alpha$
+in that order. The first of these has success probability $1/2$.
+The second has success odds $\alpha(2-3e)/2$. Write $p$ for its
+success probability. Then $q=(1-p)/2$ and
+$H=p/\alpha+(1-p)/2=3q(1-e)$, so the base retains exactly three
+quarters of $P$. The sole welfare loss on base hits occurs when both
+Bernoulli draws succeed, in which case $1=\alpha M$ is accepted.
+The loss is $p(1/\alpha-1)/2$. As $e\downarrow0$, its ratio to $P$
+tends to $(1-\alpha)/4$. Replacing the first two arrivals by their
+maximum preserves the maximum and all eligible decisions pathwise.
+
+For an atomless two-arrival example, the first item is an equal
+mixture of uniform draws with half-width $e$ centered at $1-2e$
+and $1+2e$. Independently the second is uniform with half-width $e$
+centered at $1/\alpha$ with success odds $\alpha(1-4e)$, and uniform
+on $[0,e]$ otherwise. For sufficiently small $e>0$, the two first-item
+intervals fall on opposite sides of $1$, the failed second item is
+below either, and the high second item exceeds either. With $p$
+its success probability, the welfare above $1$ is
+$p/\alpha+(1-p)(1+2e)/2$, exactly three times the welfare below $1$.
+On a high second draw, the upper first interval blocks it since
+$\alpha M\le1+\alpha e<1+e$. The loss on base hits is
+$p(1/\alpha-1-2e)/2$. Taking $e\downarrow0$ gives the same limit.
+\end{proof}
+
+\section{Finite-support approximation for known quality}
+
+The finite-support form of BCL's known-quality threshold
+guarantee suffices for the minimax value on general integrable
+laws. Here is a transfer argument that treats prediction ties
+in the original variables. Fix $0<\alpha<1$, choose a geometric
+grid of ratio $1+\delta$ with least positive value $h$ and a
+largest endpoint $K$, and let $g(x)$ cap and round down, with
+values below $h$ sent to zero. Put $M'=g(M)$ and
+$\alpha'=\alpha/(1+\delta)$. Apply the finite-support result to
+the rounded laws at quality $\alpha'$. A positive grid base
+$t$ suffices, since effective thresholds on positive-maximum
+paths are positive, and any base between grid levels can be
+rounded up to the next level.
+
+On a path where the original threshold at $\max\{t,\alpha M\}$
+accepts $x$, we have $g(x)\ge t$ and
+\[
+     g(x)\ge\frac{\min\{x,K\}}{1+\delta}
+           \ge\frac{\alpha\min\{M,K\}}{1+\delta}
+           \ge\alpha'M'.
+\]
+The rounded rule at $\max\{t,\alpha' M'\}$ therefore stops no later
+than the original when the latter stops. If it stops strictly
+earlier, the corresponding original value clears $t$ but lies below
+$\alpha M$, hence below the original reward. A rounded stop also
+implies $M\ge t$, so the original rule has a qualifying maximum.
+In all cases the original payoff dominates the rounded one, and
+advice $v\ge\alpha M$ preserves this lower bound by pathwise
+monotonicity. Let $h,\delta\downarrow0$ and $K\to\infty$ to obtain
+$\E M'\to P$ by dominated convergence. The guarantee approaches
+$1/(2-\alpha)$, which suffices for the supremal minimax value. The
+known-quality two-item upper witness in Theorem~\ref{thm:two} bounds
+that supremum from above.
+
+\section{Comparison with two-sided scalar advice}
+
+When any nonnegative scalar is allowed as an inaccurate message,
+let $R$ be the guarantee under arbitrary advice and $C$ the
+guarantee under $v=M$. The frontier is $C=1-R$ for
+$0\le R\le1/2$, as in BCL's comparison for predictions of the
+value vector~\cite[Appendix~A]{BCL}. To see that the upper bound
+also applies to the scalar model, take $X_1=1$ and let
+$X_2=1/e$ with probability $e\in(0,1)$ and zero otherwise.
+Let $p_1,p_h$ be the first-item acceptance probabilities under
+messages $1,1/e$. With perfect advice the expected reward is
+at most $1+(1-e)(p_1-p_h)$. With the two messages swapped it is
+at most $1+(1-e)(p_h-p_1)$. Their sum is at most $2$ while
+$P=2-e$, so $C+R\le1$ by taking $e\downarrow0$.
+For attainment, follow the scalar advice with probability $1-2R$
+using the first positive value at least $v$, and otherwise ignore
+it and apply a classical $1/2$-competitive policy.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

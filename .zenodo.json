@@ -1,0 +1,23 @@
+{
+  "title": "Prophet Inequalities with Conservative Predictions of Unknown Quality",
+  "creators": [
+    {"name": "Wang, Yuanhongde", "orcid": "0009-0002-0915-1481"}
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "description": "For independent nonnegative arrivals at every finite horizon n ≥ 2, the three-quarter welfare threshold has exact worst-case ratio (2+α)/4, with calibrated marks for atoms. A two-arrival law attains 5/8 at half quality. Under 1/2 robustness a single two-arrival policy attains min{1/(2−α), 3/4}. Matching rational primal and dual certificates establish the same target at every quality on 37 specified three-arrival laws. Under perfect consistency the sharp Prophet Secretary curve is α+(1−α)/n and the uniform i.i.d. curve is α. A quantitative bound recovers α as the interior limit under relaxed consistency. The known-quality i.i.d. minimax curve has left derivative one at perfect advice, and a 400-draw rational witness gives Γ(1/2) < 0.86332078. The unrestricted simultaneous curve for n ≥ 3 and the exact interior known-quality i.i.d. curve remain open. The manuscript is licensed under CC BY 4.0 and the accompanying code under MIT.",
+  "keywords": [
+    "prophet inequalities",
+    "optimal stopping",
+    "conservative predictions",
+    "learning-augmented algorithms",
+    "Prophet Secretary",
+    "i.i.d. prophet inequalities",
+    "robustness and consistency",
+    "linear programming",
+    "exact rational certificates",
+    "Lean formalization"
+  ],
+  "language": "eng"
+}
